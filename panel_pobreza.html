@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Panel de Pobreza CONEVAL</title>
+
+  <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+  <script type="text/javascript">
+    google.charts.load('current', {'packages':['corechart']});
+    google.charts.setOnLoadCallback(drawCharts);
+
+    function drawCharts() {
+      drawChart1();
+      drawChart2();
+      drawChart3();
+      drawChart4();
+      drawChart5();
+    }
+
+    // 1️⃣ Línea - Evolución porcentual
+    function drawChart1() {
+      var data = google.visualization.arrayToDataTable([
+        ['Año', 'Pobreza (%)', 'Pobreza Extrema (%)'],
+        ['2008', 44.4, 11.0],
+        ['2018', 41.9, 7.4]
+      ]);
+
+      var options = {
+        title: 'Evolución de la pobreza (%) 2008-2018',
+        curveType: 'function',
+        legend: { position: 'bottom' }
+      };
+
+      var chart = new google.visualization.LineChart(document.getElementById('grafica1'));
+      chart.draw(data, options);
+    }
+
+    // 2️⃣ Columnas - Millones
+    function drawChart2() {
+      var data = google.visualization.arrayToDataTable([
+        ['Año', 'Pobreza (millones)', 'Pobreza Extrema (millones)'],
+        ['2008', 49.5, 12.3],
+        ['2018', 52.4, 9.3]
+      ]);
+
+      var options = {
+        title: 'Número de personas en pobreza (millones)',
+        legend: { position: 'bottom' }
+      };
+
+      var chart = new google.visualization.ColumnChart(document.getElementById('grafica2'));
+      chart.draw(data, options);
+    }
+
+    // 3️⃣ Barras - Carencias
+    function drawChart3() {
+      var data = google.visualization.arrayToDataTable([
+        ['Carencia', 'Porcentaje'],
+        ['Rezago educativo', 16.9],
+        ['Salud', 16.2],
+        ['Seguridad social', 57.3],
+        ['Calidad vivienda', 11.1],
+        ['Servicios básicos', 19.8],
+        ['Alimentación', 20.4]
+      ]);
+
+      var options = {
+        title: 'Carencias sociales en México (2018)',
+        legend: { position: 'none' },
+        bars: 'horizontal'
+      };
+
+      var chart = new google.visualization.BarChart(document.getElementById('grafica3'));
+      chart.draw(data, options);
+    }
+
+    // 4️⃣ Pastel - Distribución 2018
+    function drawChart4() {
+      var data = google.visualization.arrayToDataTable([
+        ['Condición', 'Porcentaje'],
+        ['Población en pobreza', 41.9],
+        ['Población no pobre', 58.1]
+      ]);
+
+      var options = {
+        title: 'Distribución de la población (2018)'
+      };
+
+      var chart = new google.visualization.PieChart(document.getElementById('grafica4'));
+      chart.draw(data, options);
+    }
+
+    // 5️⃣ Área - Comparación evolución
+    function drawChart5() {
+      var data = google.visualization.arrayToDataTable([
+        ['Año', 'Pobreza (%)', 'Pobreza Extrema (%)'],
+        ['2008', 44.4, 11.0],
+        ['2018', 41.9, 7.4]
+      ]);
+
+      var options = {
+        title: 'Comparación evolución pobreza vs pobreza extrema',
+        isStacked: false,
+        legend: { position: 'bottom' }
+      };
+
+      var chart = new google.visualization.AreaChart(document.getElementById('grafica5'));
+      chart.draw(data, options);
+    }
+
+  </script>
+</head>
+
+<body style="font-family: Arial;">
+
+  <h2 style="text-align:center;">Panel de Indicadores de Pobreza - CONEVAL</h2>
+
+  <div id="grafica1" style="width: 900px; height: 500px; margin: auto;"></div>
+  <br><br>
+
+  <div id="grafica2" style="width: 900px; height: 500px; margin: auto;"></div>
+  <br><br>
+
+  <div id="grafica3" style="width: 900px; height: 500px; margin: auto;"></div>
+  <br><br>
+
+  <div id="grafica4" style="width: 900px; height: 500px; margin: auto;"></div>
+  <br><br>
+
+  <div id="grafica5" style="width: 900px; height: 500px; margin: auto;"></div>
+
+</body>
+</html>
+
